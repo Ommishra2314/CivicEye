@@ -1,0 +1,311 @@
+<!doctype html>
+<!--
+  CivicEye – single-page website
+  ------------------------------------------------------------------
+  How this file is organised:
+    1. The empty "app" box  – where the current phase is shown
+    2. Template blocks      – the HTML of each phase (1 Home, 2 Form, 3 Review, 4 Thank you)
+    3. script.js            – the JavaScript for each phase + a small router (separate file)
+  Styles are in style.css. Keep index.html, style.css and script.js in the same folder.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CivicEye | Smart Civic Reporting</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- The router puts the current phase in here -->
+<div id="app"></div>
+
+<!-- ===== PHASE 1 – Home page ===== -->
+<template id="tpl-1" data-title="CivicEye | Smart Civic Reporting">
+  <div class="page page-1">
+    <header class="nav">
+      <a class="brand" href="#/1"><b>◉</b> Civic<span>Eye</span></a>
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="#about">About</a>
+        <a class="small-btn" href="#/2">Report issue</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="copy">
+          <p class="eyebrow">✦ SMART CIVIC REPORTING PLATFORM</p>
+          <h1>Make your city<br><em>better.</em></h1>
+          <p class="intro">See a civic problem? Report it in seconds. CivicEye helps citizens raise issues and follow them until they are resolved.</p>
+          <div class="actions">
+            <a class="primary" href="#/2">Report an issue <span>→</span></a>
+            <a class="secondary" href="#/4?track=1">Track complaint</a>
+          </div>
+          <div class="stats">
+            <div>
+              <strong>1,248+</strong>
+              <small>Issues reported</small>
+            </div>
+            <div>
+              <strong>876</strong>
+              <small>Issues resolved</small>
+            </div>
+            <div>
+              <strong>24 hrs</strong>
+              <small>Average response</small>
+            </div>
+          </div>
+        </div>
+        <div class="art">
+          <div class="orb"></div>
+          <div class="card c1">
+            <i>📍</i>
+            <span>
+              <b>Location detected</b>
+              <small>City center</small>
+            </span>
+          </div>
+          <div class="card c2">
+            <i>✓</i>
+            <span>
+              <b>Report submitted</b>
+              <small>We’ll keep you updated</small>
+            </span>
+          </div>
+          <div class="city">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </section>
+      <section id="how" class="how">
+        <p class="eyebrow">SIMPLE, FAST, EFFECTIVE</p>
+        <h2>From issue to action in three steps.</h2>
+        <div class="steps">
+          <article>
+            <b>01</b>
+            <h3>Capture</h3>
+            <p>Upload a clear photo of the civic issue.</p>
+          </article>
+          <article>
+            <b>02</b>
+            <h3>Describe</h3>
+            <p>Add its category, location and a short description.</p>
+          </article>
+          <article>
+            <b>03</b>
+            <h3>Track</h3>
+            <p>Receive a complaint number and track progress.</p>
+          </article>
+        </div>
+      </section>
+      <section id="about" class="about">CivicEye brings residents and civic services closer, one report at a time.</section>
+    </main>
+    <footer>© 2026 CivicEye · Better cities start with a shared voice.</footer>
+  </div>
+</template>
+
+<!-- ===== PHASE 2 – Report form ===== -->
+<template id="tpl-2" data-title="Report an issue | CivicEye">
+  <div class="page page-2">
+    <header>
+      <a class="brand" href="#/1"><b>◉</b> Civic<span>Eye</span></a>
+      <a class="back" href="#/1">← Back to home</a>
+    </header>
+    <main>
+      <div class="progress">
+        <span class="active">1</span>
+        <i></i>
+        <span>2</span>
+        <i></i>
+        <span>3</span>
+        <label>Report issue</label>
+      </div>
+      <section class="panel">
+        <div class="heading">
+          <p>NEW CIVIC REPORT</p>
+          <h1>Tell us what you noticed.</h1>
+          <span>Share a few details so the right team can take action.</span>
+        </div>
+        <form id="reportForm">
+          <label class="upload" id="uploadBox" for="photoInput">
+            <input id="photoInput" type="file" accept="image/*" required>
+            <img id="preview" alt="Selected issue">
+            <div id="uploadPrompt">
+              <b>⌁</b>
+              <strong>Add a photo of the issue</strong>
+              <small>JPG, PNG or WEBP · image will be optimized automatically</small>
+            </div>
+            <button type="button" id="changePhoto">Change photo</button>
+          </label>
+          <div class="fields">
+            <label>
+              Issue category
+              <select id="category" required>
+                <option value="">Choose a category</option>
+                <option>Road & pothole</option>
+                <option>Garbage & sanitation</option>
+                <option>Streetlight</option>
+                <option>Water & drainage</option>
+                <option>Public safety</option>
+                <option>Other civic issue</option>
+              </select>
+            </label>
+            <label>
+              Location
+              <input id="location" type="text" placeholder="e.g. MG Road, near City Library" required>
+              <button type="button" class="locate" id="locate">◎ Use my location</button>
+            </label>
+          </div>
+          <label>
+            Description
+            <textarea id="description" maxlength="500" placeholder="Describe the problem. Include anything that will help the team find it." required></textarea>
+            <small id="counter">0 / 500</small>
+          </label>
+          <p id="error" role="alert"></p>
+          <button class="submit" type="submit">Review my report <span>→</span></button>
+        </form>
+      </section>
+    </main>
+  </div>
+</template>
+
+<!-- ===== PHASE 3 – Review report ===== -->
+<template id="tpl-3" data-title="Review report | CivicEye">
+  <div class="page page-3">
+    <header>
+      <a class="brand" href="#/1"><b>◉</b> Civic<span>Eye</span></a>
+      <a href="#/2">← Edit report</a>
+    </header>
+    <main id="content" hidden>
+      <div class="progress">
+        <span class="done">✓</span>
+        <i class="done"></i>
+        <span class="active">2</span>
+        <i></i>
+        <span>3</span>
+      </div>
+      <section>
+        <div class="title">
+          <p>CHECK YOUR REPORT</p>
+          <h1>Everything looks right?</h1>
+          <span>Review the information before submitting it.</span>
+        </div>
+        <div class="review">
+          <img id="photo" alt="Reported civic issue">
+          <div class="details">
+            <div>
+              <small>ISSUE CATEGORY</small>
+              <strong id="category"></strong>
+            </div>
+            <div>
+              <small>LOCATION</small>
+              <strong id="location"></strong>
+            </div>
+            <div class="description">
+              <small>DESCRIPTION</small>
+              <p id="description"></p>
+            </div>
+          </div>
+        </div>
+        <div class="summary">
+          <span>
+            <b>Complaint summary</b>
+            <small id="summary"></small>
+          </span>
+          <mark>Ready to submit</mark>
+        </div>
+        <p class="error" id="error"></p>
+        <div class="buttons">
+          <a href="#/2">← Make changes</a>
+          <button id="submit">Submit report <span>→</span></button>
+        </div>
+      </section>
+    </main>
+    <section class="empty" id="empty">
+      <h1>No report to review yet.</h1>
+      <p>Start a new report and add the issue details first.</p>
+      <a href="#/2">Report an issue →</a>
+    </section>
+  </div>
+</template>
+
+<!-- ===== PHASE 4 – Confirmation ===== -->
+<template id="tpl-4" data-title="Report submitted | CivicEye">
+  <div class="page page-4">
+    <header>
+      <a class="brand" href="#/1"><b>◉</b> Civic<span>Eye</span></a>
+      <a href="#/2">New report</a>
+    </header>
+    <main id="content" hidden>
+      <section class="thanks">
+        <div class="check">✓</div>
+        <p>REPORT SUBMITTED</p>
+        <h1>Thank you for speaking up.</h1>
+        <span>Your report has been logged and sent to the relevant civic team.</span>
+        <div class="id">
+          <small>YOUR COMPLAINT NUMBER</small>
+          <b id="id"></b>
+          <button id="copy">Copy</button>
+        </div>
+      </section>
+      <section class="report">
+        <img id="photo" alt="Reported civic issue">
+        <div>
+          <p>YOUR REPORT</p>
+          <h2 id="category"></h2>
+          <dl>
+            <dt>Location</dt>
+            <dd id="location"></dd>
+            <dt>Description</dt>
+            <dd id="description"></dd>
+            <dt>Status</dt>
+            <dd><mark>Submitted</mark></dd>
+          </dl>
+        </div>
+      </section>
+      <section class="timeline">
+        <h2>What happens next</h2>
+        <div>
+          <article class="complete">
+            <b>1</b>
+            <span>
+              <strong>Report received</strong>
+              <small id="submitted"></small>
+            </span>
+          </article>
+          <article>
+            <b>2</b>
+            <span>
+              <strong>Assigned to civic team</strong>
+              <small>The relevant department will review your issue.</small>
+            </span>
+          </article>
+          <article>
+            <b>3</b>
+            <span>
+              <strong>Resolution update</strong>
+              <small>Check back here with your complaint number for updates.</small>
+            </span>
+          </article>
+        </div>
+      </section>
+      <div class="actions">
+        <a class="outline" href="#/1">Back to home</a>
+        <a class="primary" href="#/2">Report another issue →</a>
+      </div>
+    </main>
+    <section class="empty" id="empty">
+      <h1>No submitted report found.</h1>
+      <p>Please begin by reporting a civic issue.</p>
+      <a href="#/2">Report an issue →</a>
+    </section>
+  </div>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>
